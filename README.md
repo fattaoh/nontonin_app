@@ -1,17 +1,19 @@
-# nontonin_app
+# Nontonin
 
-A new Flutter project.
+A Flutter movie discovery app powered by TMDB.
 
-## Getting Started
+## Setup
 
-This project is a starting point for a Flutter application.
+Create a `.env` file in the project root and add your TMDB Read Access Token:
 
-A few resources to get you started if this is your first Flutter project:
+```env
+TMDB_READ_ACCESS_TOKEN=your_read_access_token
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Run the app with `flutter run`. The home screen loads popular, now playing,
+top-rated, and upcoming movies. Search and watchlist are available from the
+bottom navigation bar.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+The token is bundled with a Flutter client and can be extracted from a
+released app. Use a backend to protect credentials in production, and rotate
+any token that has been shared publicly.
