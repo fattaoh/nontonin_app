@@ -3,10 +3,11 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import 'services/tmdb_service.dart';
 
-const _background = Color(0xFF0D0E12);
-const _surface = Color(0xFF181A20);
-const _muted = Color(0xFF9A9CA7);
-const _accent = Color(0xFFE84C5B);
+const _background = Color(0xFF080D0A);
+const _surface = Color(0xFF171D18);
+const _muted = Color(0xFFA3AAA4);
+const _accent = Color(0xFF62A879);
+const _metallic = Color(0xFFB9C09B);
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -131,7 +132,7 @@ class _NontoninHomePageState extends State<NontoninHomePage> {
                     const SizedBox(height: 10),
                     Row(
                       children: [
-                        const Icon(Icons.star_rounded, color: Colors.amber),
+                        const Icon(Icons.star_rounded, color: _metallic),
                         const SizedBox(width: 5),
                         Text(
                           movie.voteAverage.toStringAsFixed(1),
@@ -326,7 +327,7 @@ class _NontoninHomePageState extends State<NontoninHomePage> {
                         colors: [
                           Color(0x22000000),
                           Color(0x44000000),
-                          Color(0xF20D0E12),
+                          Color(0xF2080D0A),
                         ],
                         stops: [0, 0.4, 1],
                       ),
@@ -373,7 +374,7 @@ class _NontoninHomePageState extends State<NontoninHomePage> {
                           children: [
                             const Icon(
                               Icons.star_rounded,
-                              color: Colors.amber,
+                              color: _metallic,
                               size: 19,
                             ),
                             const SizedBox(width: 4),
@@ -425,7 +426,7 @@ class _NontoninHomePageState extends State<NontoninHomePage> {
                           ),
                           label: const Text('Lihat detail'),
                           style: FilledButton.styleFrom(
-                            backgroundColor: Colors.white,
+                            backgroundColor: _metallic,
                             foregroundColor: _background,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 17,
@@ -762,7 +763,7 @@ class _MoviePosterCard extends StatelessWidget {
                         children: [
                           const Icon(
                             Icons.star_rounded,
-                            color: Colors.amber,
+                            color: _metallic,
                             size: 14,
                           ),
                           const SizedBox(width: 3),
