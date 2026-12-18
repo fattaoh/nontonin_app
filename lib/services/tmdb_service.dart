@@ -16,12 +16,25 @@ enum MovieCategory {
 
 class TmdbService {
   TmdbService(this._accessToken, {http.Client? client})
-    : _client = client ?? http.Client();
+    : _client = client ?? http.Client(),
+      _proxyEndpoint = null;
 
   final String _accessToken;
   final http.Client _client;
+  final Uri? _proxyEndpoint;
+
+  TmdbService.web({http.Client? client})
+    : _accessToken = '',
+      _client = client ?? http.Client(),
+      _proxyEndpoint = Uri.base.resolve('/api/movies');
 
   Future<List<MovieSummary>> fetchMovies(MovieCategory category) {
+    if (_proxyEndpoint != null) {
+      return _fetchMovies(
+        _proxyEndpoint.replace(queryParameters: {'category': category.name}),
+      );
+    }
+
     return _fetchMovies(
       Uri.https('api.themoviedb.org', '/3/${category.path}', {
         'language': 'id-ID',
@@ -31,6 +44,12 @@ class TmdbService {
   }
 
   Future<List<MovieSummary>> searchMovies(String query) {
+    if (_proxyEndpoint != null) {
+      return _fetchMovies(
+        _proxyEndpoint.replace(queryParameters: {'query': query}),
+      );
+    }
+
     return _fetchMovies(
       Uri.https('api.themoviedb.org', '/3/search/movie', {
         'query': query,
@@ -42,17 +61,17 @@ class TmdbService {
   }
 
   Future<List<MovieSummary>> _fetchMovies(Uri uri) async {
-    if (_accessToken.trim().isEmpty) {
-      throw StateError('TMDB_READ_ACCESS_TOKEN belum diatur di file .env.');
+    if (_proxyEndpoint == null && _accessToken.trim().isEmpty) {
+      throw StateError(
+        'TMDB_READ_ACCESS_TOKEN belum diatur menggunakan --dart-define.',
+      );
     }
 
-    final response = await _client.get(
-      uri,
-      headers: {
-        'Authorization': 'Bearer $_accessToken',
-        'accept': 'application/json',
-      },
-    );
+    final headers = {'accept': 'application/json'};
+    if (_proxyEndpoint == null) {
+      headers['Authorization'] = 'Bearer $_accessToken';
+    }
+    final response = await _client.get(uri, headers: headers);
     if (response.statusCode != 200) {
       throw Exception('TMDB mengembalikan HTTP ${response.statusCode}.');
     }

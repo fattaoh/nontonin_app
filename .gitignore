@@ -26,6 +26,8 @@ migrate_working_dir/
 assets:
 -env
 .env
+.env.json
+.vercel/
 
 # Flutter/Dart/Pub related
 **/doc/api/

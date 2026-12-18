@@ -1,5 +1,5 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import 'services/tmdb_service.dart';
 
@@ -9,12 +9,13 @@ const _muted = Color(0xFFA3AAA4);
 const _accent = Color(0xFF62A879);
 const _metallic = Color(0xFFB9C09B);
 
-Future<void> main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  await dotenv.load(fileName: '.env');
   runApp(
     NontoninApp(
-      service: TmdbService(dotenv.env['TMDB_READ_ACCESS_TOKEN'] ?? ''),
+      service: kIsWeb
+          ? TmdbService.web()
+          : TmdbService(const String.fromEnvironment('TMDB_READ_ACCESS_TOKEN')),
     ),
   );
 }

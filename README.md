@@ -2,18 +2,36 @@
 
 A Flutter movie discovery app powered by TMDB.
 
-## Setup
+## Run locally
 
-Create a `.env` file in the project root and add your TMDB Read Access Token:
+Create a `.env.json` file in the project root (it is git-ignored) with your
+TMDB Read Access Token:
 
-```env
-TMDB_READ_ACCESS_TOKEN=your_read_access_token
+```json
+{
+  "TMDB_READ_ACCESS_TOKEN": "your_read_access_token"
+}
 ```
 
-Run the app with `flutter run`. The home screen loads popular, now playing,
-top-rated, and upcoming movies. Search and watchlist are available from the
-bottom navigation bar.
+Run the app with the token supplied at build time:
 
-The token is bundled with a Flutter client and can be extracted from a
-released app. Use a backend to protect credentials in production, and rotate
-any token that has been shared publicly.
+```sh
+flutter run --dart-define-from-file=.env.json
+```
+
+Native builds use this token directly, so it can be extracted from a released
+app. Do not use a production TMDB token in a native client.
+
+## Deploy to Vercel
+
+1. Import this repository into Vercel.
+2. In the Vercel project settings, add the environment variable
+   `TMDB_READ_ACCESS_TOKEN` with your TMDB Read Access Token.
+3. Use the repository root as the project root. `vercel.json` configures the
+   Flutter web build and publishes `build/web`.
+
+The web app sends movie requests to the `/api/movies` Vercel Function. The
+function reads the token from Vercel's server-side environment, so it is not
+included in the Flutter web bundle. For local web development, use
+`vercel dev` after installing the Vercel CLI and configuring the same
+environment variable.

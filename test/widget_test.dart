@@ -7,6 +7,28 @@ import 'package:nontonin_app/main.dart';
 import 'package:nontonin_app/services/tmdb_service.dart';
 
 void main() {
+  test('web service calls the same-origin movie proxy', () async {
+    final client = MockClient((request) async {
+      expect(request.url.path, '/api/movies');
+      expect(request.url.queryParameters, {'category': 'popular'});
+      expect(request.headers.containsKey('Authorization'), isFalse);
+      return http.Response('{"results":[]}', 200);
+    });
+
+    await TmdbService.web(client: client).fetchMovies(MovieCategory.popular);
+  });
+
+  test('web service sends search queries to the movie proxy', () async {
+    final client = MockClient((request) async {
+      expect(request.url.path, '/api/movies');
+      expect(request.url.queryParameters, {'query': 'Avengers: Doomsday'});
+      expect(request.headers.containsKey('Authorization'), isFalse);
+      return http.Response('{"results":[]}', 200);
+    });
+
+    await TmdbService.web(client: client).searchMovies('Avengers: Doomsday');
+  });
+
   testWidgets('shows TMDB movies on the home screen', (tester) async {
     final client = MockClient((request) async {
       expect(request.headers['Authorization'], 'Bearer test-token');
